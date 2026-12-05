@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f87d6" />
+  <meta name="description" content="Solunar is a standalone, customizable glassmorphic theme framework for Discord (Vencord, Vesktop, BetterDiscord) with 10 curated presets." />
+  <title>Solunar</title>
+  <link rel="icon" type="image/svg+xml" href="icons/solunar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <!-- Crossfading Wallpaper Layers -->
+  <div class="bg-layer bg-a" id="bg-a" aria-hidden="true"></div>
+  <div class="bg-layer bg-b" id="bg-b" aria-hidden="true"></div>
+
+  <div class="site-body">
+    <div class="container">
+      <!-- Left Sidebar (Discord Settings Style) -->
+      <aside class="side-bar" aria-label="Site navigation">
+        <a class="brand" href="#home" data-nav="home">
+          <img class="brand-icon" src="icons/solunar.svg" alt="" width="24" height="24" />
+          <span class="brand-name">SOLUNAR</span>
+        </a>
+
+        <div class="nav-scroll">
+          <div class="header">Solunar</div>
+          <div class="category">
+            <a class="item" href="#home" data-page-ref="home">Home</a>
+            <a class="item" href="#themes" data-page-ref="themes">Themes</a>
+          </div>
+
+          <div class="header">Wiki</div>
+          <div class="category">
+            <a class="item" href="#installation" data-page-ref="installation">Installation</a>
+            <a class="item" href="#customization" data-page-ref="customization">Customization</a>
+          </div>
+
+          <div class="header">About</div>
+          <div class="category">
+            <a class="item" href="#credits" data-page-ref="credits">Credits</a>
+          </div>
+        </div>
+
+        <!-- Live Wallpaper & Accent Switcher -->
+        <div class="switcher-box" aria-label="Live theme preview switcher">
+          <div class="switcher-top">
+            <span class="switcher-label">LIVE PREVIEW</span>
+            <button type="button" class="cycle-btn" id="cycle-toggle" title="Toggle automatic wallpaper cycling" aria-pressed="true">
+              Auto
+            </button>
+          </div>
+          <div class="switcher-current">
+            <span class="switcher-dot" id="current-theme-dot"></span>
+            <span class="switcher-name" id="current-theme-name">Wings of Silence</span>
+            <div class="switcher-arrows">
+              <button type="button" class="arrow-btn" id="prev-theme" title="Previous theme" aria-label="Previous theme">&lsaquo;</button>
+              <button type="button" class="arrow-btn" id="next-theme" title="Next theme" aria-label="Next theme">&rsaquo;</button>
+            </div>
+          </div>
+          <div class="swatch-row" id="swatch-row" role="group" aria-label="Theme swatches"></div>
+        </div>
+      </aside>
+
+      <!-- Main Content Scroller -->
+      <main class="scroller" id="main-scroller">
+        <div class="content">
+          <!-- #home -->
+          <section class="page" data-page="home">
+            <div class="page-center">
+              <h1 class="title">Solunar</h1>
+              <p>
+                Solunar is a standalone, easily customizable glassmorphic CSS theme framework for Discord.
+              </p>
+              <p>
+                Built for use with <a href="https://vencord.dev" target="_blank" rel="noopener">Vencord</a>,
+                <a href="https://vesktop.dev" target="_blank" rel="noopener">Vesktop</a>, and
+                <a href="https://betterdiscord.app" target="_blank" rel="noopener">BetterDiscord</a>, with zero external ClearVision dependencies.
+              </p>
+              <p>
+                Explore all 10 curated presets in the <a href="#themes" data-nav="themes">Themes gallery</a> or follow the
+                <a href="#installation" data-nav="installation">Installation guide</a> to get started in seconds.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#themes" data-nav="themes">Browse 10 Themes</a>
+                <a class="btn btn-secondary" href="#installation" data-nav="installation">Install Guide</a>
+                <a class="btn btn-ghost" href="https://github.com/frozenofcl/Solunar" target="_blank" rel="noopener">GitHub Repo</a>
+              </div>
+
+              <div class="preview-frame">
+                <a href="#themes" data-nav="themes" title="Browse all Solunar themes">
+                  <img src="preview/WingsofSilence_Prv.png" alt="Solunar Wings of Silence Discord theme preview" loading="lazy" />
+                </a>
+                <div class="preview-caption">
+                  <span>Currently previewing: <strong id="home-active-theme">Wings of Silence</strong></span>
+                  <a href="#themes" data-nav="themes">Switch wallpaper &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- #themes -->
+          <section class="page" data-page="themes">
+            <div class="themes-head">
+              <div>
+                <h1 class="title">Themes</h1>
+                <p>
+                  Select any preset below to preview its wallpaper and accent palette live across the site, copy its Vencord Online Theme URL, or download the <code class="inline">.css</code> file directly.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="themes-cycle-btn">Auto-Cycle: On</button>
+            </div>
+
+            <div class="theme-grid" id="theme-grid"></div>
+
+            <div class="header">Core Modules &amp; Addons</div>
+            <p>
+              Every preset imports Solunar's compiled core stylesheets hosted in <a href="https://github.com/frozenofcl/Solunar" target="_blank" rel="noopener">frozenofcl/Solunar</a>. You can also download the standalone modules or addons directly:
+            </p>
+            <div class="module-list">
+              <a class="module-pill" href="theme/main.css" download>
+                <span class="module-name">theme/main.css</span>
+                <span class="module-desc">Core glassmorphism &amp; Discord layout</span>
+              </a>
+              <a class="module-pill" href="theme/vencord.css" download>
+                <span class="module-name">theme/vencord.css</span>
+                <span class="module-desc">Vencord plugins &amp; UI overrides</span>
+              </a>
+              <a class="module-pill" href="theme/betterdiscord.css" download>
+                <span class="module-name">theme/betterdiscord.css</span>
+                <span class="module-desc">BetterDiscord store &amp; addon cards</span>
+              </a>
+              <a class="module-pill" href="addons/gradients.css" download>
+                <span class="module-name">addons/gradients.css</span>
+                <span class="module-desc">Optional gradient accent addon</span>
+              </a>
+              <a class="module-pill" href="addons/serversize.css" download>
+                <span class="module-name">addons/serversize.css</span>
+                <span class="module-desc">Optional custom server icon sizing</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- #installation -->
+          <section class="page" data-page="installation">
+            <h1 class="title">Installation Instructions</h1>
+
+            <div class="header">1. Installing a Client Mod</div>
+            <p>
+              Solunar works with <a href="https://vencord.dev" target="_blank" rel="noopener">Vencord</a>,
+              <a href="https://vesktop.dev" target="_blank" rel="noopener">Vesktop</a>, and
+              <a href="https://betterdiscord.app" target="_blank" rel="noopener">BetterDiscord</a>.
+            </p>
+
+            <div class="header">2. Vencord / Vesktop (Online Import — Recommended)</div>
+            <p>
+              Importing via jsDelivr keeps your theme updated automatically whenever Solunar pushes selector fixes:
+            </p>
+            <div class="list ordered">
+              <div>Open Discord and go to <code class="inline">User Settings</code></div>
+              <div>Open the <code class="inline">Themes</code> tab under Vencord</div>
+              <div>Select <code class="inline">Online Themes</code></div>
+              <div>Paste any preset URL from the <a href="#themes" data-nav="themes">Themes gallery</a> and press Enter</div>
+            </div>
+            <div class="codeblock-wrap">
+              <div class="codeblock" id="install-cdn-sample">https://cdn.jsdelivr.net/gh/frozenofcl/Solunar@main/vencord_themes/WingsofSilence.css</div>
+              <button type="button" class="copy-btn" data-copy-target="install-cdn-sample">Copy</button>
+            </div>
+
+            <div class="header">3. Local Install (BetterDiscord / Offline Vencord)</div>
+            <p>
+              Download your preferred <code class="inline">.css</code> preset from the <a href="#themes" data-nav="themes">Themes gallery</a> and place it in your themes folder:
+            </p>
+            <div class="codeblock"><b>Vencord / Vesktop:</b> Settings &rarr; Themes &rarr; Local Themes &rarr; <code class="inline">Open Themes Folder</code>
+<b>BetterDiscord (Windows):</b> %appdata%\BetterDiscord\themes\
+<b>BetterDiscord (macOS):</b> ~/Library/Preferences/BetterDiscord/themes</div>
+
+            <div class="header">4. Building from Source</div>
+            <p>
+              Solunar includes its complete Sass &amp; PostCSS build pipeline so you can customize and compile locally:
+            </p>
+            <div class="codeblock-wrap">
+              <div class="codeblock" id="install-build-cmd">git clone https://github.com/frozenofcl/Solunar.git
+cd Solunar
+npm install
+npm run build</div>
+              <button type="button" class="copy-btn" data-copy-target="install-build-cmd">Copy</button>
+            </div>
+          </section>
+
+          <!-- #customization -->
+          <section class="page" data-page="customization">
+            <h1 class="title">Customization</h1>
+            <p>
+              Override any CSS variable in a <code class="inline">:root</code> block at the bottom of your Custom CSS editor or theme file to fine-tune colors, wallpaper filters, glass shading, and typography.
+            </p>
+
+            <div class="header">Primary Variables</div>
+            <div class="var-table">
+              <div class="var-row var-head">
+                <div>Variable</div>
+                <div>Description</div>
+                <div>Default / Example</div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--main-color</code></div>
+                <div>Primary accent (buttons, badges, active borders)</div>
+                <div><code class="inline">#1f87d6</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--hover-color</code></div>
+                <div>Accent color on hover and focus states</div>
+                <div><code class="inline">#1667a8</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--background-image</code></div>
+                <div>Main background wallpaper URL</div>
+                <div><code class="inline">url(...)</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--background-filter</code></div>
+                <div>CSS filters (brightness, blur, saturation, contrast)</div>
+                <div><code class="inline">brightness(0.85) blur(3px)</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--background-shading-percent</code></div>
+                <div>Overall intensity of dark/light glass overlay</div>
+                <div><code class="inline">100%</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--main-font</code></div>
+                <div>Primary interface font family</div>
+                <div><code class="inline">"gg sans", sans-serif</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--code-font</code></div>
+                <div>Monospace font used in code blocks</div>
+                <div><code class="inline">Consolas, monospace</code></div>
+              </div>
+              <div class="var-row">
+                <div><code class="inline">--home-icon</code></div>
+                <div>Custom icon URL or inline SVG data URI for Home</div>
+                <div><code class="inline">url("data:image/svg+xml,...")</code></div>
+              </div>
+            </div>
+
+            <div class="header">Example Override Snippet</div>
+            <div class="codeblock-wrap">
+              <div class="codeblock" id="custom-snippet">:root {
+  --main-color: #6b8ec4;
+  --hover-color: #4f70a6;
+  --background-filter: brightness(0.85) contrast(1.08) blur(3px);
+  --background-shading-percent: 90%;
+  --main-font: "Inter", "gg sans", sans-serif;
+}</div>
+              <button type="button" class="copy-btn" data-copy-target="custom-snippet">Copy</button>
+            </div>
+          </section>
+
+          <!-- #credits -->
+          <section class="page" data-page="credits">
+            <h1 class="title">Credits &amp; Licensing</h1>
+
+            <div class="header">Solunar Project</div>
+            <p>
+              Created and maintained by <a href="https://github.com/frozenofcl" target="_blank" rel="noopener">frozenofcl</a> under the
+              <a href="https://github.com/solunarofcl" target="_blank" rel="noopener">solunarofcl</a> organization.
+            </p>
+            <p>
+              Solunar theme files and presets are licensed under the
+              <a href="https://github.com/frozenofcl/Solunar/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+            </p>
+
+            <div class="header">Upstream Foundation</div>
+            <p>
+              Solunar's core SCSS architecture and base selectors are adapted from
+              <a href="https://github.com/ClearVision/ClearVision-v7" target="_blank" rel="noopener">ClearVision v7</a>
+              by the ClearVision Team, licensed under the
+              <a href="https://github.com/frozenofcl/Solunar/blob/main/LICENSE-CLEARVISION" target="_blank" rel="noopener">Apache License 2.0</a>.
+            </p>
+            <p>
+              All SVG icons and wallpaper assets are bundled directly within Solunar so every theme operates standalone without third-party ClearVision CDN requests.
+            </p>
+
+            <div class="header">Site Design Inspiration</div>
+            <p>
+              Website layout and Discord-settings navigation aesthetic inspired by ClearVision's classic single-page documentation site, modernized with responsive mobile support and live multi-theme previewing.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="left">
+      <span>By <a href="https://github.com/frozenofcl" target="_blank" rel="noopener">frozenofcl</a> &middot; <a href="https://github.com/solunarofcl" target="_blank" rel="noopener">solunarofcl</a></span>
+    </div>
+    <div class="right">
+      <a href="#themes" data-nav="themes" id="footer-theme-link">Themes</a>
+      <a href="https://github.com/frozenofcl/Solunar" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/solunarofcl/Solunarofcl" target="_blank" rel="noopener">Site Repo</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

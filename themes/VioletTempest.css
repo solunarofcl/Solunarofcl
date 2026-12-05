@@ -1,0 +1,165 @@
+/**
+ * @name Solunar — Violet Tempest
+ * @author frozenofcl
+ * @version 1.0.0
+ * @description Violet-orchid lightning arcing across towering midnight storm clouds.
+ * @source https://github.com/frozenofcl/Solunar
+ */
+
+@import url("https://cdn.jsdelivr.net/gh/frozenofcl/Solunar@main/theme/main.css");
+@import url("https://cdn.jsdelivr.net/gh/frozenofcl/Solunar@main/theme/vencord.css");
+
+:root {
+  /* Palette */
+  --main-color: #a668a3;
+  --hover-color: #844d81;
+  --success-color: #54b88e;
+  --danger-color: #e05375;
+
+  /* Presence */
+  --online-color: #54b88e;
+  --idle-color: #e0ab58;
+  --dnd-color: #e05375;
+  --streaming-color: #b47fd4;
+  --offline-color: #675e70;
+
+  /* Background */
+  --background-shading-percent: 100%;
+  --background-image: url(https://raw.githubusercontent.com/frozenofcl/Solunar/main/images/VioletTempest.jpg);
+  --background-position: center;
+  --background-size: cover;
+  --background-attachment: fixed;
+  --background-filter: brightness(0.9) contrast(1.08) saturate(1.14);
+
+  /* User Popout / Modal */
+  --user-popout-image: var(--background-image);
+  --user-popout-position: var(--background-position);
+  --user-popout-size: var(--background-size);
+  --user-popout-attachment: var(--background-attachment);
+  --user-popout-filter: var(--background-filter);
+
+  --user-modal-image: var(--background-image);
+  --user-modal-position: var(--background-position);
+  --user-modal-size: var(--background-size);
+  --user-modal-attachment: var(--background-attachment);
+  --user-modal-filter: var(--background-filter);
+
+  /* Home Icon */
+  --home-icon: url("data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M19.3529746%2C6.6495336%20C19.3529746%2C6.6495336%2021.7924662%2C11.032553%2021.7924662%2C16.4386778%20C21.7924662%2C16.4386778%2020.3621857%2C18.8861333%2016.6198358%2C19%20C16.6198358%2C19%2016.0157664%2C18.2739306%2015.5092969%2C17.6373278%20C17.7346108%2C17.0185167%2018.5728524%2C15.6375445%2018.5728524%2C15.6375445%20C17.8725385%2C16.0926723%2017.2128913%2C16.4095334%2016.6186497%2C16.6343862%20C15.7732914%2C16.9825945%2014.9499608%2C17.2169361%2014.1559442%2C17.3623195%20C12.5348692%2C17.6612195%2011.0420637%2C17.5885278%209.76496094%2C17.353%20C8.80200819%2C17.1749139%207.96241098%2C16.90465%207.27836377%2C16.6304889%20C6.88965823%2C16.4829028%206.47248601%2C16.2926167%206.03362491%2C16.0521751%20C5.97804714%2C16.0221834%205.92518047%2C15.9937167%205.87638047%2C15.9660973%20C5.85079436%2C15.951864%205.82639436%2C15.9389862%205.80199436%2C15.9240751%20C5.49970548%2C15.7519195%205.33466659%2C15.6375445%205.33466659%2C15.6375445%20C5.33466659%2C15.6375445%206.14884713%2C16.9797139%208.30350264%2C17.6117417%20C7.79296654%2C18.2537667%207.17279989%2C19%207.17279989%2C19%20C3.43044997%2C18.8861333%202%2C16.4386778%202%2C16.4386778%20C2%2C11.032553%204.43813606%2C6.6495336%204.43813606%2C6.6495336%20C6.87881378%2C4.8285142%209.19088318%2C4.88612531%209.19088318%2C4.88612531%20L9.3655804%2C5.08386697%20C6.30863324%2C5.95328639%204.91766383%2C7.29155859%204.91766383%2C7.29155859%20C4.91766383%2C7.29155859%205.28196937%2C7.0822947%205.92365547%2C6.81152249%20C7.74298043%2C6.01903084%209.17597207%2C5.80570029%209.76902761%2C5.7489364%20C9.8639165%2C5.73538084%209.95728038%2C5.72097807%2010.0535248%2C5.70877807%20C11.0950998%2C5.5781364%2012.2517276%2C5.5415364%2013.4801998%2C5.67844751%20C15.0892442%2C5.85856695%2016.8231691%2C6.33656972%2018.5850524%2C7.29155859%20C18.5850524%2C7.29155859%2017.2537274%2C6.02580861%2014.3633442%2C5.15621974%20L14.6003969%2C4.88612531%20C14.6003969%2C4.88612531%2016.9136525%2C4.8285142%2019.3529746%2C6.6495336%20Z%20M14.9835861%2C14.854549%20C15.9424722%2C14.854549%2016.7185277%2C14.0222379%2016.7185277%2C12.9948963%20C16.7185277%2C11.9684018%2015.9424722%2C11.1359213%2014.9835861%2C11.1359213%20C14.0260555%2C11.1359213%2013.25%2C11.9684018%2013.25%2C12.9948963%20C13.25%2C14.0222379%2014.0260555%2C14.854549%2014.9835861%2C14.854549%20Z%20M8.73511107%2C14.854549%20C9.69264161%2C14.854549%2010.4686971%2C14.0222379%2010.4686971%2C12.9948963%20C10.4686971%2C11.9684018%209.69264161%2C11.1359213%208.73511107%2C11.1359213%20C7.77605554%2C11.1359213%207%2C11.9684018%207%2C12.9948963%20C7%2C14.0222379%207.77605554%2C14.854549%208.73511107%2C14.854549%20Z%22/%3E%3C/svg%3E");
+  --home-size: cover;
+
+  /* Typography */
+  --main-font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --code-font: Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace;
+
+  /* Channels */
+  --channel-normal: var(--interactive-text-default);
+  --channel-muted: var(--interactive-muted);
+  --channel-hover: var(--interactive-text-hover);
+  --channel-selected: var(--interactive-text-active);
+  --channel-selected-bg: rgba(166, 104, 163, 0.28);
+  --channel-unread: #d194ce;
+  --channel-unread-hover: #ecc4eb;
+
+  /* Focus & Borders */
+  --focus-color: var(--main-color);
+  --border-color: rgba(209, 148, 206, 0.16);
+  --border: 1px solid var(--border-color);
+
+  /* Text */
+  --interactive-text-default: #e3d8e6;
+  --interactive-text-hover: #fbf6fc;
+  --interactive-text-active: #ffffff;
+  --text-normal: #ece4ee;
+  --header-primary: #faf5fb;
+  --header-secondary: #bfa9c4;
+}
+
+/* Storm Plum Glass */
+[class*="sidebar_"][class*="settings"],
+[class*="sidebarRegion_"],
+[class*="layers_"] [class*="sidebar_"] {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid var(--border-color);
+}
+
+[class*="contentRegion_"],
+[class*="standardSidebarView_"] > [class*="content"] {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[class*="channelTextArea_"],
+[class*="searchBar_"] {
+  border: 1px solid rgba(198, 134, 195, 0.22);
+}
+
+[class*="channelTextArea_"]:focus-within,
+[class*="searchBar_"]:focus-within {
+  border-color: rgba(209, 148, 206, 0.58);
+}
+
+a,
+[class*="anchor_"] {
+  color: #cf94cc;
+}
+
+a:hover,
+[class*="anchor_"]:hover {
+  color: #ebc4e9;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(166, 104, 163, 0.48);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(207, 148, 204, 0.78);
+}
+
+/* Theme Shading */
+:is(.theme-light, .theme-dark .theme-light) {
+  --background-shading: rgba(247, 240, 249, 0.36);
+  --card-shading: rgba(247, 240, 249, 0.3);
+  --popout-shading: rgba(249, 243, 250, 0.8);
+  --modal-shading: rgba(249, 243, 250, 0.6);
+  --input-shading: rgba(34, 16, 38, 0.24);
+  --normal-text: #2b1a2e;
+  --muted-text: #6b5370;
+}
+
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(16, 11, 20, 0.46);
+  --card-shading: rgba(24, 16, 29, 0.34);
+  --popout-shading: rgba(18, 12, 22, 0.76);
+  --modal-shading: rgba(18, 12, 22, 0.6);
+  --input-shading: rgba(235, 198, 240, 0.06);
+  --normal-text: #ece4ee;
+  --muted-text: #ab98b0;
+}
+
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(11, 7, 14, 0.62);
+  --card-shading: rgba(18, 12, 22, 0.44);
+  --popout-shading: rgba(13, 8, 16, 0.86);
+  --modal-shading: rgba(13, 8, 16, 0.7);
+  --input-shading: rgba(235, 198, 240, 0.06);
+  --normal-text: #f4eef6;
+  --muted-text: #9d89a3;
+}
+
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(6, 4, 9, 0.8);
+  --card-shading: rgba(12, 8, 16, 0.54);
+  --popout-shading: rgba(8, 5, 11, 0.92);
+  --modal-shading: rgba(8, 5, 11, 0.82);
+  --input-shading: rgba(235, 198, 240, 0.05);
+  --normal-text: #efe8f2;
+  --muted-text: #85728c;
+}

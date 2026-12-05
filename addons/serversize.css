@@ -1,0 +1,109 @@
+/**
+ * @name Solunar Add-on: Server Size
+ * @author frozenofcl
+ * @version 2.0.0
+ * @description Server Size add-on for Solunar (adapted from ClearVision Addons by Nyx / ClearVision Team), make sure this is added first!
+ * @source https://github.com/frozenofcl/Solunar
+ */
+/*add the contents of the root below into the root of of your theme file or copy the entire root below into the bottom of your theme
+
+:root {
+  --server-size: 48px;
+}
+
+*/
+/* ### Server Size for Solunar (originally ClearVision v7 by Nyx) ### */
+:root {
+  --server-size: 48px;
+}
+
+:root {
+  --solunar-guildbar-native: 40;
+}
+
+.refresh-fast-follow-avatars:is(.density-cozy, .density-default) {
+  --solunar-guildbar-native: 44;
+}
+
+:root,
+.refresh-fast-follow-avatars {
+  --guildbar-avatar-size: var(--server-size) !important;
+  --guildbar-folder-size: calc(var(--server-size) * 1.2) !important;
+}
+
+/*actual server icon*/
+.wrapper_hqZPsU:has(> .shiftSVG_hqZPsU) {
+  width: var(--server-size) !important;
+  height: var(--server-size) !important;
+}
+
+.wrapper_hqZPsU:has(> .svg_hqZPsU:not(.shiftSVG_hqZPsU)) {
+  width: var(--guildbar-folder-size) !important;
+  height: var(--guildbar-folder-size) !important;
+}
+
+.refresh-fast-follow-avatars .wrapper_hqZPsU:has(> .svg_hqZPsU:not(.shiftSVG_hqZPsU)) {
+  width: var(--guildbar-avatar-size) !important;
+  height: var(--guildbar-avatar-size) !important;
+}
+
+.svg_hqZPsU.shiftSVG_hqZPsU {
+  width: calc(var(--server-size) * (var(--solunar-guildbar-native) + 8) / var(--solunar-guildbar-native));
+  height: calc(var(--server-size) * (var(--solunar-guildbar-native) + 8) / var(--solunar-guildbar-native));
+  top: calc(var(--server-size) * -4 / var(--solunar-guildbar-native));
+  inset-inline-start: calc(var(--server-size) * -4 / var(--solunar-guildbar-native));
+}
+
+.svg_hqZPsU:not(.shiftSVG_hqZPsU) {
+  width: 100%;
+  height: 100%;
+}
+
+.svg_hqZPsU foreignObject {
+  --guildbar-avatar-size: calc(var(--solunar-guildbar-native) * 1px);
+  --guildbar-folder-size: calc((var(--solunar-guildbar-native) + 8) * 1px);
+}
+
+/*UNREAD/SELECTED INDICATOR*/
+/*wrapper*/
+.wrapper__o8_Xq {
+  width: calc(var(--server-size) / 5);
+}
+
+/*actual color*/
+.listItem_rwEpIL .item__o8_Xq {
+  width: calc(var(--server-size) / 5);
+  height: calc(var(--server-size) / 5);
+  margin-inline-start: calc(var(--server-size) / -10);
+}
+.listItem_rwEpIL .item__o8_Xq.hovered__o8_Xq {
+  height: calc(var(--server-size) / 2);
+}
+.listItem_rwEpIL .item__o8_Xq {
+  /*currently selected*/
+}
+.listItem_rwEpIL .item__o8_Xq.selected__o8_Xq {
+  height: var(--server-size);
+}
+
+/*the folder bg height lol*/
+.folderGroup_RTMSuZ.isExpanded_RTMSuZ .folderGuildsList_RTMSuZ[style*=height] {
+  height: auto !important;
+}
+
+/*ping icon*/
+.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) .base_lMvXrQ {
+  min-width: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
+  height: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
+  min-height: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
+  font-size: calc(12px * var(--server-size) / var(--solunar-guildbar-native));
+}
+.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) .iconBadge_rwEpIL {
+  width: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
+}
+.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) {
+  /*keep it round because border-radius 8 only works when the width is 16 lol*/
+}
+.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) .baseShapeRound_lMvXrQ {
+  border-radius: 100%;
+}
