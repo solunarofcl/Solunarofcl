@@ -3,7 +3,7 @@
  * @author frozenofcl
  * @version 1.0.0
  * @description Luminous magenta-orchid dew-kissed lily glowing against obsidian black.
- * @source https://github.com/solunarofcl/Solunar
+ * @source https://github.com/solunarofcl/Themes
  */
 
 @import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/main.css");
@@ -25,7 +25,7 @@
 
   /* Background */
   --background-shading-percent: 100%;
-  --background-image: url(https://raw.githubusercontent.com/solunarofcl/Solunar/main/images/NocturneLily.jpg);
+  --background-image: url(https://raw.githubusercontent.com/solunarofcl/Assets/main/images/NocturneLily.jpg);
   --background-position: center;
   --background-size: cover;
   --background-attachment: fixed;

@@ -1,5 +1,5 @@
 (() => {
-  const CDN_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/vencord_themes/";
+  const CDN_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/";
 
   const THEMES = [
     {
