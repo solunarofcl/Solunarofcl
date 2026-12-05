@@ -3,11 +3,11 @@
  * @author frozenofcl
  * @version 1.0.0
  * @description Violet-orchid lightning arcing across towering midnight storm clouds.
- * @source https://github.com/frozenofcl/Solunar
+ * @source https://github.com/solunarofcl/Solunar
  */
 
-@import url("https://cdn.jsdelivr.net/gh/frozenofcl/Solunar@main/theme/main.css");
-@import url("https://cdn.jsdelivr.net/gh/frozenofcl/Solunar@main/theme/vencord.css");
+@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/main.css");
+@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/vencord.css");
 
 :root {
   /* Palette */
@@ -25,7 +25,7 @@
 
   /* Background */
   --background-shading-percent: 100%;
-  --background-image: url(https://raw.githubusercontent.com/frozenofcl/Solunar/main/images/VioletTempest.jpg);
+  --background-image: url(https://raw.githubusercontent.com/solunarofcl/Solunar/main/images/VioletTempest.jpg);
   --background-position: center;
   --background-size: cover;
   --background-attachment: fixed;
