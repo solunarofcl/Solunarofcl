@@ -1,27 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="swMoon" x1="8%" y1="90%" x2="88%" y2="10%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="44%" stop-color="#c8c8c8"/>
-      <stop offset="80%" stop-color="#282828"/>
-      <stop offset="100%" stop-color="#030303"/>
+    <!-- Deep obsidian to midnight cosmic indigo diagonal gradient -->
+    <linearGradient id="bgCosmo" x1="6%" y1="4%" x2="94%" y2="96%">
+      <stop offset="0%" stop-color="#020005"/>
+      <stop offset="38%" stop-color="#050214"/>
+      <stop offset="70%" stop-color="#0f0834"/>
+      <stop offset="100%" stop-color="#1e1357"/>
     </linearGradient>
-    <linearGradient id="swSun" x1="90%" y1="10%" x2="10%" y2="90%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="44%" stop-color="#bcbcbc"/>
-      <stop offset="80%" stop-color="#242424"/>
-      <stop offset="100%" stop-color="#030303"/>
-    </linearGradient>
-    <radialGradient id="swHalo" cx="50%" cy="50%" r="44%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
-      <stop offset="58%" stop-color="#ffffff" stop-opacity="0.025"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    <!-- Subtle bottom-left plum undertone & bottom-right indigo bloom -->
+    <radialGradient id="bgPlum" cx="10%" cy="92%" r="55%">
+      <stop offset="0%" stop-color="#12051d" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#020005" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="bgIndigoBloom" cx="88%" cy="86%" r="65%">
+      <stop offset="0%" stop-color="#271872" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#160d44" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050214" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Soft ambient glow behind the emblem -->
+    <radialGradient id="emblemAura" cx="52%" cy="51%" r="40%">
+      <stop offset="0%" stop-color="#6a38f5" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#3c1b9e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050214" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Satin violet-to-ice-lavender crescent moon gradient -->
+    <linearGradient id="moonGrad" x1="20%" y1="6%" x2="64%" y2="95%">
+      <stop offset="0%" stop-color="#602dec"/>
+      <stop offset="34%" stop-color="#7648f2"/>
+      <stop offset="68%" stop-color="#a28ffa"/>
+      <stop offset="100%" stop-color="#dbd8fe"/>
+    </linearGradient>
+
+    <!-- Satin royal-violet-to-lavender solar arc gradient (mirrors top-to-bottom lighting) -->
+    <linearGradient id="sunGrad" x1="12%" y1="14%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#8b76fd"/>
+      <stop offset="44%" stop-color="#602dec"/>
+      <stop offset="76%" stop-color="#9a83fa"/>
+      <stop offset="100%" stop-color="#d8d8fe"/>
+    </linearGradient>
+
+    <!-- Top-right specular bevel rim stroke -->
+    <linearGradient id="rimHighlight" x1="88%" y1="10%" x2="12%" y2="92%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="48%" stop-color="#dbd6ff" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#8b6cf7" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Crisp bottom shadow behind lifted shapes -->
+    <filter id="dropShadow" x="-18%" y="-18%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#03000a" flood-opacity="0.72"/>
+    </filter>
+
+    <clipPath id="moonClip">
+      <path d="M567-364.5Q630-328 702-308q-40 51-98 79.5T481-200q-117 0-198.5-81.5T201-480q0-65 28.5-123t79.5-98q20 72 56.5 135T453-452q51 51 114 87.5Z"/>
+    </clipPath>
+    <clipPath id="sunClip">
+      <path d="M743-380q-20-5-39.5-11T665-405q8-18 11.5-36.5T680-480q0-83-58.5-141.5T480-680q-20 0-38.5 3.5T405-665q-8-19-13.5-38T381-742q24-9 49-13.5t51-4.5q117 0 198.5 81.5T761-480q0 26-4.5 51T743-380Z"/>
+    </clipPath>
   </defs>
-  <rect width="512" height="512" fill="#000000"/>
-  <circle cx="256" cy="256" r="220" fill="url(#swHalo)"/>
-  <g transform="translate(-32, 544) scale(0.6)">
-    <path d="M567-364.5Q630-328 702-308q-40 51-98 79.5T481-200q-117 0-198.5-81.5T201-480q0-65 28.5-123t79.5-98q20 72 56.5 135T453-452q51 51 114 87.5Z" fill="url(#swMoon)"/>
-    <path d="M743-380q-20-5-39.5-11T665-405q8-18 11.5-36.5T680-480q0-83-58.5-141.5T480-680q-20 0-38.5 3.5T405-665q-8-19-13.5-38T381-742q24-9 49-13.5t51-4.5q117 0 198.5 81.5T761-480q0 26-4.5 51T743-380Z" fill="url(#swSun)"/>
+
+  <rect width="512" height="512" fill="url(#bgCosmo)"/>
+  <rect width="512" height="512" fill="url(#bgPlum)"/>
+  <rect width="512" height="512" fill="url(#bgIndigoBloom)"/>
+  <circle cx="262" cy="260" r="210" fill="url(#emblemAura)"/>
+
+  <g transform="translate(-32, 544) scale(0.6)" filter="url(#dropShadow)">
+    <!-- Moon body + crisp chamfer rim -->
+    <g clip-path="url(#moonClip)">
+      <path d="M567-364.5Q630-328 702-308q-40 51-98 79.5T481-200q-117 0-198.5-81.5T201-480q0-65 28.5-123t79.5-98q20 72 56.5 135T453-452q51 51 114 87.5Z" fill="url(#moonGrad)"/>
+      <path d="M567-364.5Q630-328 702-308q-40 51-98 79.5T481-200q-117 0-198.5-81.5T201-480q0-65 28.5-123t79.5-98q20 72 56.5 135T453-452q51 51 114 87.5Z" fill="none" stroke="url(#rimHighlight)" stroke-width="3.6" transform="translate(-1.6, 1.6)"/>
+    </g>
+    <!-- Sun arc body + crisp chamfer rim -->
+    <g clip-path="url(#sunClip)">
+      <path d="M743-380q-20-5-39.5-11T665-405q8-18 11.5-36.5T680-480q0-83-58.5-141.5T480-680q-20 0-38.5 3.5T405-665q-8-19-13.5-38T381-742q24-9 49-13.5t51-4.5q117 0 198.5 81.5T761-480q0 26-4.5 51T743-380Z" fill="url(#sunGrad)"/>
+      <path d="M743-380q-20-5-39.5-11T665-405q8-18 11.5-36.5T680-480q0-83-58.5-141.5T480-680q-20 0-38.5 3.5T405-665q-8-19-13.5-38T381-742q24-9 49-13.5t51-4.5q117 0 198.5 81.5T761-480q0 26-4.5 51T743-380Z" fill="none" stroke="url(#rimHighlight)" stroke-width="3.6" transform="translate(-1.6, 1.6)"/>
+    </g>
   </g>
 </svg>
